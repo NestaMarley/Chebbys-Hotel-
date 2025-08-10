@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chebbys Hotel - Campus Food Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .cart-item { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .order-success { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-orange-50 to-red-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold">🍽️ Chebbys Hotel</h1>
+                    <p class="text-orange-100">Delicious Campus Food Delivered</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('menu')" class="bg-white text-orange-600 px-4 py-2 rounded-lg font-semibold hover:bg-orange-50 transition-colors">Menu</button>
+                    <button onclick="showSection('cart')" class="bg-orange-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-orange-400 transition-colors flex items-center">
+                        🛒 Cart (<span id="cart-count">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8 py-4">
+                <button onclick="showSection('menu')" class="text-orange-600 font-semibold hover:text-orange-800 transition-colors">Menu</button>
+                <button onclick="showSection('order')" class="text-gray-600 font-semibold hover:text-orange-600 transition-colors">Order & Delivery</button>
+                <button onclick="showSection('feedback')" class="text-gray-600 font-semibold hover:text-orange-600 transition-colors">Feedback</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Section -->
+    <section id="menu-section" class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Our Delicious Menu</h2>
+            <p class="text-gray-600">Fresh, affordable meals perfect for campus life</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Menu Items -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🫓</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Chapatis</h3>
+                    <p class="text-gray-600 mb-4">Soft, fresh chapatis made daily</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 15</span>
+                        <button onclick="addToCart('Chapatis', 15)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🟢</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Green Grams</h3>
+                    <p class="text-gray-600 mb-4">Nutritious and protein-rich</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 40</span>
+                        <button onclick="addToCart('Green Grams', 40)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🍚</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ugali</h3>
+                    <p class="text-gray-600 mb-4">Traditional staple food</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 20</span>
+                        <button onclick="addToCart('Ugali', 20)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🥩</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Tripes</h3>
+                    <p class="text-gray-600 mb-4">Well-cooked and seasoned</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 60</span>
+                        <button onclick="addToCart('Tripes', 60)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🌭</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Sausages</h3>
+                    <p class="text-gray-600 mb-4">Juicy grilled sausages</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 50</span>
+                        <button onclick="addToCart('Sausages', 50)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🫘</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Beans</h3>
+                    <p class="text-gray-600 mb-4">Hearty and filling beans</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 35</span>
+                        <button onclick="addToCart('Beans', 35)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🌭</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Hot Dogs</h3>
+                    <p class="text-gray-600 mb-4">Classic hot dogs with toppings</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 80</span>
+                        <button onclick="addToCart('Hot Dogs', 80)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                <div class="p-6">
+                    <div class="text-4xl mb-3">🍟</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Chips</h3>
+                    <p class="text-gray-600 mb-4">Crispy golden chips</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-orange-600">KSh 70</span>
+                        <button onclick="addToCart('Chips', 70)" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order & Delivery Section -->
+    <section id="order-section" class="container mx-auto px-4 py-8 hidden">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Order & Delivery</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Cart -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Your Order</h3>
+                    <div id="cart-items" class="space-y-3 mb-6">
+                        <p class="text-gray-500 text-center py-8">Your cart is empty. Add items from the menu!</p>
+                    </div>
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between items-center text-xl font-bold">
+                            <span>Total:</span>
+                            <span class="text-orange-600">KSh <span id="cart-total">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Form -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Delivery Details</h3>
+                    <form id="order-form" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" id="customer-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" id="customer-phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Campus Location</label>
+                            <select id="campus-location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                                <option value="">Select your location</option>
+                                <option value="Main Campus - Hostels">Main Campus - Hostels</option>
+                                <option value="Main Campus - Library">Main Campus - Library</option>
+                                <option value="Main Campus - Cafeteria">Main Campus - Cafeteria</option>
+                                <option value="Engineering Block">Engineering Block</option>
+                                <option value="Business School">Business School</option>
+                                <option value="Medical School">Medical School</option>
+                                <option value="Off-Campus Housing">Off-Campus Housing</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Specific Address/Room</label>
+                            <textarea id="specific-address" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="3" placeholder="Room number, building name, or specific directions"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Delivery Time</label>
+                            <select id="delivery-time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                                <option value="">Select delivery time</option>
+                                <option value="ASAP (30-45 mins)">ASAP (30-45 mins)</option>
+                                <option value="1 hour">1 hour</option>
+                                <option value="2 hours">2 hours</option>
+                                <option value="Evening (6-8 PM)">Evening (6-8 PM)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-red-600 text-white py-3 rounded-lg font-bold hover:from-orange-700 hover:to-red-700 transition-colors">
+                            Place Order (KSh <span id="order-total">0</span>)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback-section" class="container mx-auto px-4 py-8 hidden">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Student Feedback</h2>
+                <p class="text-gray-600">Help us serve you better! Your feedback matters.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <form id="feedback-form" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Your Name</label>
+                        <input type="text" id="feedback-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Student ID (Optional)</label>
+                        <input type="text" id="student-id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="For student discounts">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Rate Your Experience</label>
+                        <div class="flex space-x-2">
+                            <button type="button" onclick="setRating(1)" class="rating-btn text-3xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                            <button type="button" onclick="setRating(2)" class="rating-btn text-3xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                            <button type="button" onclick="setRating(3)" class="rating-btn text-3xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                            <button type="button" onclick="setRating(4)" class="rating-btn text-3xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                            <button type="button" onclick="setRating(5)" class="rating-btn text-3xl text-gray-300 hover:text-yellow-400 transition-colors">⭐</button>
+                        </div>
+                        <input type="hidden" id="rating" value="">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">What did you order?</label>
+                        <input type="text" id="order-items" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="e.g., Chapati, Beans, Chips">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Your Feedback</label>
+                        <textarea id="feedback-message" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="5" placeholder="Tell us about your experience, suggestions for improvement, or what you loved!" required></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Feedback Category</label>
+                        <select id="feedback-category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" required>
+                            <option value="">Select category</option>
+                            <option value="Food Quality">Food Quality</option>
+                            <option value="Delivery Speed">Delivery Speed</option>
+                            <option value="Customer Service">Customer Service</option>
+                            <option value="Pricing">Pricing</option>
+                            <option value="Menu Suggestions">Menu Suggestions</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-orange-600 to-red-600 text-white py-3 rounded-lg font-bold hover:from-orange-700 hover:to-red-700 transition-colors">
+                        Submit Feedback
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Messages -->
+    <div id="success-message" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden order-success z-50">
+        <p class="font-semibold">Success! Your order has been placed.</p>
+    </div>
+
+    <div id="feedback-success" class="fixed top-4 right-4 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg hidden order-success z-50">
+        <p class="font-semibold">Thank you for your feedback!</p>
+    </div>
+
+    <script>
+        let cart = [];
+        let currentRating = 0;
+
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('menu-section').classList.add('hidden');
+            document.getElementById('order-section').classList.add('hidden');
+            document.getElementById('feedback-section').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            // Update cart display if showing order section
+            if (section === 'order') {
+                updateCartDisplay();
+            }
+        }
+
+        function addToCart(itemName, price) {
+            const existingItem = cart.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: itemName, price: price, quantity: 1 });
+            }
+            
+            updateCartCount();
+            showSuccessMessage('Item added to cart!', 'bg-green-500');
+        }
+
+        function removeFromCart(itemName) {
+            cart = cart.filter(item => item.name !== itemName);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function updateQuantity(itemName, change) {
+            const item = cart.find(item => item.name === itemName);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(itemName);
+                } else {
+                    updateCartCount();
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+        }
+
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('cart-total').textContent = cartTotal;
+            document.getElementById('order-total').textContent = cartTotal;
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="text-gray-500 text-center py-8">Your cart is empty. Add items from the menu!</p>';
+                return;
+            }
+            
+            cartItemsDiv.innerHTML = cart.map(item => `
+                <div class="cart-item flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                    <div>
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-gray-600">KSh ${item.price} each</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQuantity('${item.name}', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                        <span class="font-semibold">${item.quantity}</span>
+                        <button onclick="updateQuantity('${item.name}', 1)" class="bg-orange-500 text-white w-8 h-8 rounded-full hover:bg-orange-600 transition-colors">+</button>
+                        <button onclick="removeFromCart('${item.name}')" class="bg-red-500 text-white px-2 py-1 rounded text-sm hover:bg-red-600 transition-colors ml-2">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setRating(rating) {
+            currentRating = rating;
+            document.getElementById('rating').value = rating;
+            
+            const buttons = document.querySelectorAll('.rating-btn');
+            buttons.forEach((btn, index) => {
+                if (index < rating) {
+                    btn.classList.remove('text-gray-300');
+                    btn.classList.add('text-yellow-400');
+                } else {
+                    btn.classList.remove('text-yellow-400');
+                    btn.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        function showSuccessMessage(message, bgClass = 'bg-green-500') {
+            const successDiv = document.createElement('div');
+            successDiv.className = `fixed top-4 right-4 ${bgClass} text-white px-6 py-3 rounded-lg shadow-lg order-success z-50`;
+            successDiv.innerHTML = `<p class="font-semibold">${message}</p>`;
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 3000);
+        }
+
+        // Order form submission
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                showSuccessMessage('Please add items to your cart first!', 'bg-red-500');
+                return;
+            }
+            
+            const formData = {
+                name: document.getElementById('customer-name').value,
+                phone: document.getElementById('customer-phone').value,
+                location: document.getElementById('campus-location').value,
+                address: document.getElementById('specific-address').value,
+                deliveryTime: document.getElementById('delivery-time').value,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+            
+            // Simulate order processing
+            showSuccessMessage('Order placed successfully! We\'ll call you to confirm.');
+            
+            // Clear cart and form
+            cart = [];
+            updateCartCount();
+            updateCartDisplay();
+            this.reset();
+        });
+
+        // Feedback form submission
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const feedbackData = {
+                name: document.getElementById('feedback-name').value,
+                studentId: document.getElementById('student-id').value,
+                rating: currentRating,
+                orderItems: document.getElementById('order-items').value,
+                message: document.getElementById('feedback-message').value,
+                category: document.getElementById('feedback-category').value
+            };
+            
+            showSuccessMessage('Thank you for your feedback! We appreciate it.', 'bg-blue-500');
+            
+            // Reset form
+            this.reset();
+            setRating(0);
+        });
+
+        // Initialize
+        updateCartCount();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96cfdfc6551f1ed8',t:'MTc1NDgzMjkwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
